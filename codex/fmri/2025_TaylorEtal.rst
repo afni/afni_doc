@@ -1,7 +1,7 @@
 .. _codex_fmri_2025_TaylorEtal:
 
 
-**Taylor et al. (2025).** *Go Figure: Transparency in neuroscience images preserves context ...*
+**Taylor et al. (2026).** *Go Figure: Transparency in neuroscience images preserves context ...*
 ****************************************************************************************************
 
 .. contents:: :local:
@@ -27,8 +27,13 @@ Here we present commands used in the following paper:
     Cyril Pernet, Luiz Pessoa, Bettina Pfleiderer, Justin Rajendra,
     Laura Reyes, Richard Reynolds, Vinai Roopchansingh, Chris Rorden,
     Brian Russ, Benedikt Sundermann, Bertrand Thirion, Salvatore
-    Torrisi, Gang Chen (2025). 
-  | `arXiv:2504.07824 <https://doi.org/10.48550/arXiv.2504.07824>`_
+    Torrisi, Gang Chen (2026). Nature Methods. 10.1038/s41592-026-03206-7.
+    doi: 10.1038/s41592-026-03206-7. 
+  | `Preliminary arXiv preprint <https://arxiv.org/abs/2504.07824/>`_
+  | `<https://www.nature.com/articles/s41592-026-03206-7>`_ or this
+    `view-only link from Nature Methods <https://rdcu.be/B4tikBETdQZa>`_
+  | `PMC manuscript of final version
+    <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13537210>`_
 
 **Abstract:**
 Visualizations are vital for communicating scientific
