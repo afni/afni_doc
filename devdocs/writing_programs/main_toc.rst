@@ -30,6 +30,7 @@ and voxel-wise computations.  Read it alongside these pages.
    datasets_volumes
    surfaces
    communication
+   progress
    cookbook
 
 .. note::
