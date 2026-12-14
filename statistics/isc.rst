@@ -115,23 +115,69 @@ location anatomically. The voxelwise examples report the center of the
 sphere. The BOLD and ISC comparisons use the mean signal across its 33
 voxels as one region of interest (ROI). `Finn et al. (2018)`_
 
-Prepare aligned runs and pair maps
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _isc_paranoia_download:
 
-Use the denoised, 6-mm-smoothed runs in the `DartBrains Paranoia derivatives`_.
-The download is about 26.5 GB. If you already have ``paranoia_data/`` from
-the :ref:`RSA walkthrough <rsa_paranoia>`, use that copy. Save
-:download:`prepare_isc.py <media/isc/prepare_isc.py>` beside the data
-directory. These Bash examples use AFNI 26.3.16, an AFNI installation
-with the R packages for ``3dISC``, and Python 3. The output panels show
-selected lines from the :download:`terminal transcript for the model runs
-<media/isc/isc_terminal.txt>`.
+Download the Paranoia data
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ISC and RSA walkthroughs use the same preprocessed Paranoia dataset.
+DataLad lets you list its files first and then fetch just the story runs
+and participant scores. If ``datalad --version`` prints a version number,
+skip ahead to `Download the story runs`_.
+
+**macOS with Homebrew**
 
 .. code-block:: bash
 
-   hf download dartbrains/paranoia --repo-type dataset --local-dir paranoia_data \
-       --include 'participants.tsv' \
-       --include 'derivatives/fmriprep/*/func/*denoise_smooth6mm*MNI152NLin2009cAsym_desc-preproc_bold.nii.gz'
+   brew install datalad
+
+**Ubuntu or Debian with APT**
+
+.. code-block:: bash
+
+   sudo apt update
+   sudo apt install datalad
+
+For other systems, see the `DataLad installation guide`_.
+
+.. _Download the story runs:
+
+.. rubric:: Download the story runs
+
+From your working directory, clone the `Paranoia DataLad dataset`_ on GIN.
+The clone records the filenames and leaves the scan contents on the server.
+
+.. code-block:: bash
+
+   datalad clone https://gin.g-node.org/ljchang/Paranoia paranoia_data
+
+Fetch the denoised, 6-mm-smoothed story runs and the 452-byte
+``participants.tsv`` containing the listeners' scores. The pattern selects
+66 NIfTI files (22 listeners × 3 runs), totaling **26.55 GB (24.72 GiB)**
+compressed. The parentheses return you to your working directory afterward.
+
+.. code-block:: bash
+
+   (
+       cd paranoia_data || exit 1
+       runs=(fmriprep/sub-*/func/*_denoise_smooth6mm_task-story_run-[123]_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz)
+       echo "${#runs[@]} story runs"    # Expect 66
+       datalad get participants.tsv "${runs[@]}"
+   )
+
+Keep ``paranoia_data/`` for the :ref:`Paranoia RSA walkthrough <rsa_paranoia>`,
+which uses the same files.
+
+Prepare aligned runs and pair maps
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Save :download:`prepare_isc.py <media/isc/prepare_isc.py>` alongside
+``paranoia_data/``. These Bash examples use AFNI 26.3.16, an AFNI
+installation with the R packages for ``3dISC``, and Python 3. The output
+panels show selected lines from the :download:`terminal transcript for
+the model runs <media/isc/isc_terminal.txt>`.
+
+.. code-block:: bash
 
    python3 prepare_isc.py paranoia_data isc_demo
    cd isc_demo
@@ -522,4 +568,5 @@ in the directory above ``isc_demo/``. From that directory, run
 .. _Nastase et al. (2019): https://doi.org/10.1093/scan/nsz037
 .. _3dISC program help: https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dISC.html
 .. _Finn et al. (2018): https://www.nature.com/articles/s41467-018-04387-2
-.. _DartBrains Paranoia derivatives: https://huggingface.co/datasets/dartbrains/paranoia
+.. _Paranoia DataLad dataset: https://gin.g-node.org/ljchang/Paranoia
+.. _DataLad installation guide: https://handbook.datalad.org/en/latest/intro/installation.html

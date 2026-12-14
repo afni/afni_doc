@@ -122,19 +122,22 @@ both hypotheses using all 22 scores. `Finn et al. (2018)`_
 Prepare the runs and participant table
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Get the denoised, 6-mm-smoothed story runs and ``participants.tsv`` from
-the `DartBrains Paranoia derivatives`_ (about 26.5 GB). Download the Volume
-file from the `Shen 268-parcel atlas`_ page and place
-``shen_2mm_268_parcellation.nii.gz`` alongside ``paranoia_data/``.
+Use the full-volume story runs and ``participants.tsv`` from the
+:ref:`Paranoia data download in the ISC walkthrough <isc_paranoia_download>`.
+The DataLad clone has a top-level ``fmriprep/`` directory. The commands
+also accept an earlier download with ``derivatives/fmriprep/``.
+Start in the directory containing ``paranoia_data/``. For this parcel
+analysis, also download the Volume file from the `Shen 268-parcel atlas`_
+page and place ``shen_2mm_268_parcellation.nii.gz`` alongside ``paranoia_data/``.
 
 .. code-block:: bash
 
-   hf download dartbrains/paranoia --repo-type dataset --local-dir paranoia_data \
-       --include 'participants.tsv' \
-       --include 'derivatives/fmriprep/*/func/*denoise_smooth6mm*MNI152NLin2009cAsym_desc-preproc_bold.nii.gz'
-
    mkdir -p derived results
-   awk -F '\t' '
+   fmriprep=paranoia_data/fmriprep
+   if [ ! -d "$fmriprep" ]; then
+       fmriprep=paranoia_data/derivatives/fmriprep
+   fi
+   awk -F '\t' -v root="$fmriprep" '
        NR == 1 {
            for (i = 1; i <= NF; i++) col[$i] = i
            if (!col["participant_id"] || !col["gptsa_score"]) exit 1
@@ -145,7 +148,7 @@ file from the `Shen 268-parcel atlas`_ page and place
            id = $(col["participant_id"])
            score = $(col["gptsa_score"])
            for (run = 1; run <= 3; run++) {
-               dir = "paranoia_data/derivatives/fmriprep/" id "/func/"
+               dir = root "/" id "/func/"
                file = id "_denoise_smooth6mm_task-story_run-" run \
                       "_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz"
                print id, run, score, dir file
@@ -263,13 +266,30 @@ Our matrix now has eight **categories** on each axis and 28 unique distances.
 The **runs** give us independent estimates of each category's spatial
 pattern. `OpenNeuro ds000105, version 3.0.0`_
 
-Estimate one pattern per category per run
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _rsa_haxby_download:
+
+Download the Haxby data
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Clone the OpenNeuro dataset with DataLad and select the version used for
+both RSA and MVPA. If you already have this version in ``haxby_data/``,
+continue with the file selection. For installation commands, see the
+:ref:`DataLad setup in the ISC walkthrough <isc_paranoia_download>`.
 
 .. code-block:: bash
 
    datalad clone https://github.com/OpenNeuroDatasets/ds000105.git haxby_data
-   (cd haxby_data && git checkout 3.0.0 && datalad get sub-[1-5]/anat/* sub-[1-5]/func/*)
+   git -C haxby_data checkout 3.0.0
+
+For the five-participant RSA analysis, fetch the anatomical images, BOLD
+runs, and event files for subjects 1–5.
+
+.. code-block:: bash
+
+   (cd haxby_data && datalad get sub-[1-5]/anat/* sub-[1-5]/func/*)
+
+Estimate one pattern per category per run
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Download :download:`prepare_haxby.sh <media/rsa/prepare_haxby.sh>` into the
 working directory. It converts the BIDS events with ``timing_tool.py``,
@@ -466,7 +486,6 @@ held-out run, see :ref:`stats_mvpa`.
 
 .. _Kriegeskorte et al. (2008): https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/neuro.06.004.2008/full
 .. _Finn et al. (2018): https://www.nature.com/articles/s41467-018-04387-2
-.. _DartBrains Paranoia derivatives: https://huggingface.co/datasets/dartbrains/paranoia
 .. _Shen 268-parcel atlas: https://neurovault.org/images/395091/
 .. _Haxby object-viewing experiment: https://pubmed.ncbi.nlm.nih.gov/11577229/
 .. _OpenNeuro ds000105, version 3.0.0: https://github.com/OpenNeuroDatasets/ds000105/tree/3.0.0
