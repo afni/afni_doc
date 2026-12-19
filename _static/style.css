@@ -164,3 +164,40 @@ code.literal
     background-color: rgba(230,230,230,1);
     border: 0px solid rgba(215,215,215,1);
 }
+
+/* Captured terminal output in the Statistics walkthroughs. */
+div.program-output {
+    margin: 0.65em 0 1.2em;
+    border: 1px solid #aabccb;
+    border-radius: 4px;
+    background: #f1f5f9;
+}
+
+.program-output .code-block-caption {
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: 3px 3px 0 0;
+    background: #344f67;
+    color: white;
+    font-size: 0.82em;
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.program-output .code-block-caption a.headerlink {
+    color: inherit;
+}
+
+.program-output .highlight {
+    margin: 0;
+}
+
+.program-output .highlight pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0 0 3px 3px;
+    background: transparent;
+    color: #1f3548;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

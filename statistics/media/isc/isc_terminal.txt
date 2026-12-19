@@ -1,0 +1,1293 @@
+$ wc -l subjects.tsv pairs.tsv
+      23 subjects.tsv
+     232 pairs.tsv
+     255 total
+
+$ 3dISC -prefix pooled.nii -jobs 1 -mask mask.nii.gz -model '1+(1|Subj1)+(1|Subj2)' -dataTable @pairs.tsv
+Read 928 items
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+3 levels for factor PairType : high__high high__low low__low
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.072, 0.416]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:50:47.677"
+Z slice # 1 done:  12/13/26 17:50:47.710
+Z slice # 2 done:  12/13/26 17:50:47.800
+Z slice # 3 done:  12/13/26 17:50:47.926
+Z slice # 4 done:  12/13/26 17:50:48.011
+Z slice # 5 done:  12/13/26 17:50:48.021
+++ Smallest FDR q [1 ISC t] = 1.0334e-05
+[1] "Congratulations! You've got an output pooled.nii"
+
+$ 3dinfo -label pooled.nii
+ISC|ISC t
+
+$ 3dmaskdump -mask mask.nii.gz pooled.nii | awk '$1==2 && $2==2 && $3==2'
+++ 3dmaskdump: AFNI version=AFNI_26.3.16 (Dec 12 2026) [64-bit]
+++ 33 voxels in the mask
+2 2 2 0.106381 6.282631
+
+$ 3dISC -prefix groups.nii -jobs 1 -mask mask.nii.gz -model '0+PairType+(1|Subj1)+(1|Subj2)' -gltCode HH '1 0 0' -gltCode HL '0 1 0' -gltCode LL '0 0 1' -gltCode HHminusLL '1 0 -1' -dataTable @pairs.tsv
+Read 928 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+3 levels for factor PairType : high__high high__low low__low
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.072, 0.416]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:50:50.630"
+Z slice # 1 done:  12/13/26 17:50:50.661
+Z slice # 2 done:  12/13/26 17:50:50.757
+Z slice # 3 done:  12/13/26 17:50:50.894
+Z slice # 4 done:  12/13/26 17:50:50.984
+Z slice # 5 done:  12/13/26 17:50:50.996
+++ Smallest FDR q [1 HH t] = 0.00090594
+++ Smallest FDR q [3 HL t] = 2.06936e-05
+++ Smallest FDR q [5 LL t] = 0.00155822
+*+ WARNING: Smallest FDR q [7 HHminusLL t] = 0.972309 ==> few true single voxel detections
+[1] "Congratulations! You've got an output groups.nii"
+
+$ 3dinfo -label groups.nii
+HH|HH t|HL|HL t|LL|LL t|HHminusLL|HHminusLL t
+
+$ 3dmaskdump -mask mask.nii.gz groups.nii | awk '$1==2 && $2==2 && $3==2'
+++ 3dmaskdump: AFNI version=AFNI_26.3.16 (Dec 12 2026) [64-bit]
+++ 33 voxels in the mask
+2 2 2 0.11483 4.594461 0.108093 6.124988 0.095862 3.835539 0.018968 0.536639
+
+$ head -3 subjects.tsv
+Subj	Group	InputFile
+sub-tb2994	high	time/sub-tb2994.nii.gz
+sub-tb3132	low	time/sub-tb3132.nii.gz
+
+$ 3dInSync -mask mask.nii.gz -run_starts 0,526,978 -window 120 -step 60 -check_table -prefix preview -dataTableFile subjects.tsv
+++ 3dInSync: AFNI version=AFNI_26.3.16 (Dec 12 2026) [64-bit]
+3dInSync selection preflight (schema 3)
+Input rows: 22
+Unique subject/condition sources: 22
+Unique selection IDs: 17
+Expanded source-segment rows: 374
+Short source segments producing zero windows: 0
+No image samples loaded. Header geometry checked; mask contents, ROI labels, zcensor, and voxel/ROI nonfinite validity require image data and remain pending.
+Counts below are generated selections/segments, not independent observations.
+Subject	Condition	Group	Selections	Segments	KeptMin	KeptMax
+sub-tb2994	All	high	17	17	120	120
+sub-tb3132	All	low	17	17	120	120
+sub-tb3240	All	low	17	17	120	120
+sub-tb3279	All	high	17	17	120	120
+sub-tb3512	All	low	17	17	120	120
+sub-tb3592	All	low	17	17	120	120
+sub-tb3602	All	high	17	17	120	120
+sub-tb3626	All	high	17	17	120	120
+sub-tb3646	All	low	17	17	120	120
+sub-tb3744	All	high	17	17	120	120
+sub-tb3757	All	high	17	17	120	120
+sub-tb3784	All	high	17	17	120	120
+sub-tb3810	All	low	17	17	120	120
+sub-tb3846	All	high	17	17	120	120
+sub-tb3858	All	low	17	17	120	120
+sub-tb3920	All	high	17	17	120	120
+sub-tb3929	All	low	17	17	120	120
+sub-tb3964	All	high	17	17	120	120
+sub-tb3977	All	low	17	17	120	120
+sub-tb4450	All	low	17	17	120	120
+sub-tb4547	All	high	17	17	120	120
+sub-tb4572	All	low	17	17	120	120
+
+Source censor coverage (full original timeline)
+Subject	Condition	NominalN	GoodListKeptN	SourceKeptN	AdditionalExcludedN
+sub-tb2994	All	1310	1310	1310	0
+sub-tb3132	All	1310	1310	1310	0
+sub-tb3240	All	1310	1310	1310	0
+sub-tb3279	All	1310	1310	1310	0
+sub-tb3512	All	1310	1310	1310	0
+sub-tb3592	All	1310	1310	1310	0
+sub-tb3602	All	1310	1310	1310	0
+sub-tb3626	All	1310	1310	1310	0
+sub-tb3646	All	1310	1310	1310	0
+sub-tb3744	All	1310	1310	1310	0
+sub-tb3757	All	1310	1310	1310	0
+sub-tb3784	All	1310	1310	1310	0
+sub-tb3810	All	1310	1310	1310	0
+sub-tb3846	All	1310	1310	1310	0
+sub-tb3858	All	1310	1310	1310	0
+sub-tb3920	All	1310	1310	1310	0
+sub-tb3929	All	1310	1310	1310	0
+sub-tb3964	All	1310	1310	1310	0
+sub-tb3977	All	1310	1310	1310	0
+sub-tb4450	All	1310	1310	1310	0
+sub-tb4547	All	1310	1310	1310	0
+sub-tb4572	All	1310	1310	1310	0
+
+Requested intervals (before window expansion; nominal coordinates)
+Subject	Condition	Selection	Segment	Run	StartTR	StopTR	NominalN	CensorKeptN	GeneratedRows	SourceKeptN
+sub-tb2994	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb2994	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb2994	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3132	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3132	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3132	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3240	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3240	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3240	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3279	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3279	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3279	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3512	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3512	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3512	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3592	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3592	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3592	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3602	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3602	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3602	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3626	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3626	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3626	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3646	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3646	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3646	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3744	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3744	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3744	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3757	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3757	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3757	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3784	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3784	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3784	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3810	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3810	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3810	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3846	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3846	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3846	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3858	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3858	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3858	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3920	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3920	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3920	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3929	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3929	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3929	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3964	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3964	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3964	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3977	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3977	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3977	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb4450	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb4450	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb4450	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb4547	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb4547	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb4547	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb4572	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb4572	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb4572	All	run0003	run0003	3	0	331	332	332	4	332
+++ 3dInSync: wrote preview.selections.tsv and preview.selection_summary.txt (schedule metadata)
+
+$ 3dInSync -mask mask.nii.gz -run_starts 0,526,978 -window 120 -step 60 -isc_method pairwise -summary median -whole_summary -prefix windows -save_pairwise window_models -isc_model '0+GroupPair+(1|Subj1)+(1|Subj2)' -isc_gltCode HHminusLL '1 0 -1' -isc_jobs 1 -dataTableFile subjects.tsv
+++ 3dInSync: AFNI version=AFNI_26.3.16 (Dec 12 2026) [64-bit]
+++ 3dInSync: model export memory 1250748 bytes; one selection/condition-pair job resident
+++ 3dInSync: selection ledger: sources 3804240 bytes; result/support 5500 bytes; ROI matrices 0 bytes; schedule rows 396 (metadata estimate 53701 bytes); batch size 1; voxel pair-map batch size 1
+++ 3dInSync: selection memory estimate 0.008 GiB; 2 worker(s), one result bucket at a time
+3dInSync selection preflight (schema 3)
+Input rows: 22
+Unique subject/condition sources: 22
+Unique selection IDs: 18
+Expanded source-segment rows: 396
+Short source segments producing zero windows: 0
+Schedule counts describe input censor metadata; final data-dependent counts and validity are in result buckets. The saved common censor vector includes zcensor.
+Subject	Condition	Group	Selections	Segments	KeptMin	KeptMax
+sub-tb2994	All	high	18	18	120	1310
+sub-tb3132	All	low	18	18	120	1310
+sub-tb3240	All	low	18	18	120	1310
+sub-tb3279	All	high	18	18	120	1310
+sub-tb3512	All	low	18	18	120	1310
+sub-tb3592	All	low	18	18	120	1310
+sub-tb3602	All	high	18	18	120	1310
+sub-tb3626	All	high	18	18	120	1310
+sub-tb3646	All	low	18	18	120	1310
+sub-tb3744	All	high	18	18	120	1310
+sub-tb3757	All	high	18	18	120	1310
+sub-tb3784	All	high	18	18	120	1310
+sub-tb3810	All	low	18	18	120	1310
+sub-tb3846	All	high	18	18	120	1310
+sub-tb3858	All	low	18	18	120	1310
+sub-tb3920	All	high	18	18	120	1310
+sub-tb3929	All	low	18	18	120	1310
+sub-tb3964	All	high	18	18	120	1310
+sub-tb3977	All	low	18	18	120	1310
+sub-tb4450	All	low	18	18	120	1310
+sub-tb4547	All	high	18	18	120	1310
+sub-tb4572	All	low	18	18	120	1310
+
+Source censor coverage (full original timeline)
+Subject	Condition	NominalN	GoodListKeptN	SourceKeptN	AdditionalExcludedN
+sub-tb2994	All	1310	1310	1310	0
+sub-tb3132	All	1310	1310	1310	0
+sub-tb3240	All	1310	1310	1310	0
+sub-tb3279	All	1310	1310	1310	0
+sub-tb3512	All	1310	1310	1310	0
+sub-tb3592	All	1310	1310	1310	0
+sub-tb3602	All	1310	1310	1310	0
+sub-tb3626	All	1310	1310	1310	0
+sub-tb3646	All	1310	1310	1310	0
+sub-tb3744	All	1310	1310	1310	0
+sub-tb3757	All	1310	1310	1310	0
+sub-tb3784	All	1310	1310	1310	0
+sub-tb3810	All	1310	1310	1310	0
+sub-tb3846	All	1310	1310	1310	0
+sub-tb3858	All	1310	1310	1310	0
+sub-tb3920	All	1310	1310	1310	0
+sub-tb3929	All	1310	1310	1310	0
+sub-tb3964	All	1310	1310	1310	0
+sub-tb3977	All	1310	1310	1310	0
+sub-tb4450	All	1310	1310	1310	0
+sub-tb4547	All	1310	1310	1310	0
+sub-tb4572	All	1310	1310	1310	0
+
+Requested intervals (before window expansion; nominal coordinates)
+Subject	Condition	Selection	Segment	Run	StartTR	StopTR	NominalN	CensorKeptN	GeneratedRows	SourceKeptN
+sub-tb2994	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb2994	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb2994	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3132	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3132	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3132	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3240	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3240	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3240	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3279	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3279	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3279	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3512	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3512	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3512	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3592	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3592	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3592	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3602	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3602	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3602	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3626	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3626	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3626	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3646	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3646	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3646	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3744	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3744	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3744	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3757	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3757	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3757	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3784	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3784	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3784	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3810	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3810	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3810	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3846	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3846	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3846	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3858	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3858	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3858	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3920	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3920	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3920	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3929	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3929	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3929	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3964	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3964	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3964	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb3977	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb3977	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb3977	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb4450	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb4450	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb4450	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb4547	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb4547	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb4547	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb4572	All	run0001	run0001	1	0	525	526	526	7	526
+sub-tb4572	All	run0002	run0002	2	0	451	452	452	6	452
+sub-tb4572	All	run0003	run0003	3	0	331	332	332	4	332
+sub-tb2994	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3132	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3240	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3279	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3512	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3592	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3602	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3626	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3646	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3744	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3757	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3784	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3810	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3846	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3858	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3920	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3929	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3964	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb3977	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb4450	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb4547	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+sub-tb4572	All	whole_input	whole_input	0	0	1309	1310	1310	1	1310
+++ 3dInSync: wrote windows.selections.tsv and windows.selection_summary.txt (schedule metadata)
+++ 3dInSync [--------------------] 0/594++ 3dInSync: sel000001 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 33/594
+++ 3dInSync: model sel000001 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 1/18 wrote windows.sel000001.nii.gz
+++ 3dInSync: sel000002 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 66/594
+++ 3dInSync: model sel000002 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 2/18 wrote windows.sel000002.nii.gz
+++ 3dInSync: sel000003 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 99/594
+++ 3dInSync: model sel000003 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 3/18 wrote windows.sel000003.nii.gz
+++ 3dInSync: sel000004 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 132/594
+++ 3dInSync: model sel000004 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 4/18 wrote windows.sel000004.nii.gz
+++ 3dInSync: sel000005 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 165/594
+++ 3dInSync: model sel000005 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 5/18 wrote windows.sel000005.nii.gz
+++ 3dInSync: sel000006 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 198/594
+++ 3dInSync: model sel000006 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 6/18 wrote windows.sel000006.nii.gz
+++ 3dInSync: sel000007 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 231/594
+++ 3dInSync: model sel000007 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 7/18 wrote windows.sel000007.nii.gz
+++ 3dInSync: sel000008 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 264/594
+++ 3dInSync: model sel000008 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 8/18 wrote windows.sel000008.nii.gz
+++ 3dInSync: sel000009 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 297/594
+++ 3dInSync: model sel000009 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 9/18 wrote windows.sel000009.nii.gz
+++ 3dInSync: sel000010 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 330/594
+++ 3dInSync: model sel000010 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 10/18 wrote windows.sel000010.nii.gz
+++ 3dInSync: sel000011 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 363/594
+++ 3dInSync: model sel000011 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 11/18 wrote windows.sel000011.nii.gz
+++ 3dInSync: sel000012 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 396/594
+++ 3dInSync: model sel000012 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 12/18 wrote windows.sel000012.nii.gz
+++ 3dInSync: sel000013 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 429/594
+++ 3dInSync: model sel000013 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 13/18 wrote windows.sel000013.nii.gz
+++ 3dInSync: sel000014 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 462/594
+++ 3dInSync: model sel000014 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 14/18 wrote windows.sel000014.nii.gz
+++ 3dInSync: sel000015 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 495/594
+++ 3dInSync: model sel000015 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 15/18 wrote windows.sel000015.nii.gz
+++ 3dInSync: sel000016 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 528/594
+++ 3dInSync: model sel000016 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 16/18 wrote windows.sel000016.nii.gz
+++ 3dInSync: sel000017 condition All: nominal 120 TRs, common-censor retained 120 TRs, final ValidTR 120..120; work 561/594
+++ 3dInSync: model sel000017 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 17/18 wrote windows.sel000017.nii.gz
+
+++ 3dInSync [####################] 594/594 (100.0%), 1778.44 voxel/ROI work units/s
+++ 3dInSync: sel000018 condition All: nominal 1310 TRs, common-censor retained 1310 TRs, final ValidTR 1310..1310; work 594/594
+++ 3dInSync: model sel000018 conditions All/All excluded 0 of 33 analyzed voxels
+++ 3dInSync: selection 18/18 wrote windows.sel000018.nii.gz
+
+$ head -3 window_models.isc/sel000001.c001_c001.table.txt
+Subj1 Subj2 Group1 Group2 GroupPair cond cond1 cond2 InputFile
+sub-tb2994 sub-tb3132 high low high__low All__All All All sel000001.c001_c001.pairs.nii.gz[0]
+sub-tb2994 sub-tb3240 high low high__low All__All All All sel000001.c001_c001.pairs.nii.gz[1]
+
+$ sh window_models.isc/run_all.sh
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.229, 0.814]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:50:54.709"
+Z slice # 1 done:  12/13/26 17:50:54.738
+Z slice # 2 done:  12/13/26 17:50:54.831
+Z slice # 3 done:  12/13/26 17:50:54.961
+Z slice # 4 done:  12/13/26 17:50:55.067
+Z slice # 5 done:  12/13/26 17:50:55.080
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.981426 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000001.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.300, 0.480]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:50:57.615"
+Z slice # 1 done:  12/13/26 17:50:57.647
+Z slice # 2 done:  12/13/26 17:50:57.744
+Z slice # 3 done:  12/13/26 17:50:57.884
+Z slice # 4 done:  12/13/26 17:50:57.994
+Z slice # 5 done:  12/13/26 17:50:58.006
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.514274 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000002.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.361, 0.400]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:00.511"
+Z slice # 1 done:  12/13/26 17:51:00.540
+Z slice # 2 done:  12/13/26 17:51:00.631
+Z slice # 3 done:  12/13/26 17:51:00.761
+Z slice # 4 done:  12/13/26 17:51:00.866
+Z slice # 5 done:  12/13/26 17:51:00.878
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.467398 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000003.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.372, 0.472]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:03.344"
+Z slice # 1 done:  12/13/26 17:51:03.374
+Z slice # 2 done:  12/13/26 17:51:03.465
+Z slice # 3 done:  12/13/26 17:51:03.594
+Z slice # 4 done:  12/13/26 17:51:03.699
+Z slice # 5 done:  12/13/26 17:51:03.710
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.980345 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000004.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.375, 0.464]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:06.163"
+Z slice # 1 done:  12/13/26 17:51:06.192
+Z slice # 2 done:  12/13/26 17:51:06.284
+Z slice # 3 done:  12/13/26 17:51:06.412
+Z slice # 4 done:  12/13/26 17:51:06.515
+Z slice # 5 done:  12/13/26 17:51:06.527
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.367241 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000005.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.459, 0.487]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:08.963"
+Z slice # 1 done:  12/13/26 17:51:08.991
+Z slice # 2 done:  12/13/26 17:51:09.079
+Z slice # 3 done:  12/13/26 17:51:09.204
+Z slice # 4 done:  12/13/26 17:51:09.306
+Z slice # 5 done:  12/13/26 17:51:09.318
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.977841 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000006.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.373, 0.482]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:11.752"
+Z slice # 1 done:  12/13/26 17:51:11.786
+Z slice # 2 done:  12/13/26 17:51:11.889
+Z slice # 3 done:  12/13/26 17:51:12.028
+Z slice # 4 done:  12/13/26 17:51:12.130
+Z slice # 5 done:  12/13/26 17:51:12.141
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.43863 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000007.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.246, 0.688]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:14.593"
+Z slice # 1 done:  12/13/26 17:51:14.623
+Z slice # 2 done:  12/13/26 17:51:14.714
+Z slice # 3 done:  12/13/26 17:51:14.844
+Z slice # 4 done:  12/13/26 17:51:14.949
+Z slice # 5 done:  12/13/26 17:51:14.962
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.879464 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000008.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.338, 0.514]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:17.460"
+Z slice # 1 done:  12/13/26 17:51:17.489
+Z slice # 2 done:  12/13/26 17:51:17.580
+Z slice # 3 done:  12/13/26 17:51:17.710
+Z slice # 4 done:  12/13/26 17:51:17.818
+Z slice # 5 done:  12/13/26 17:51:17.830
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.958222 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000009.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.298, 0.540]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:20.340"
+Z slice # 1 done:  12/13/26 17:51:20.369
+Z slice # 2 done:  12/13/26 17:51:20.460
+Z slice # 3 done:  12/13/26 17:51:20.594
+Z slice # 4 done:  12/13/26 17:51:20.702
+Z slice # 5 done:  12/13/26 17:51:20.714
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.747462 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000010.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.321, 0.581]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:23.209"
+Z slice # 1 done:  12/13/26 17:51:23.238
+Z slice # 2 done:  12/13/26 17:51:23.331
+Z slice # 3 done:  12/13/26 17:51:23.468
+Z slice # 4 done:  12/13/26 17:51:23.577
+Z slice # 5 done:  12/13/26 17:51:23.589
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.550183 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000011.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.368, 0.515]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:26.112"
+Z slice # 1 done:  12/13/26 17:51:26.141
+Z slice # 2 done:  12/13/26 17:51:26.236
+Z slice # 3 done:  12/13/26 17:51:26.370
+Z slice # 4 done:  12/13/26 17:51:26.478
+Z slice # 5 done:  12/13/26 17:51:26.489
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.970768 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000012.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.441, 0.720]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:28.931"
+Z slice # 1 done:  12/13/26 17:51:28.960
+Z slice # 2 done:  12/13/26 17:51:29.048
+Z slice # 3 done:  12/13/26 17:51:29.174
+Z slice # 4 done:  12/13/26 17:51:29.275
+Z slice # 5 done:  12/13/26 17:51:29.287
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.993563 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000013.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.239, 0.634]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:31.659"
+Z slice # 1 done:  12/13/26 17:51:31.688
+Z slice # 2 done:  12/13/26 17:51:31.779
+Z slice # 3 done:  12/13/26 17:51:31.908
+Z slice # 4 done:  12/13/26 17:51:32.012
+Z slice # 5 done:  12/13/26 17:51:32.023
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.930945 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000014.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.264, 0.468]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:34.454"
+Z slice # 1 done:  12/13/26 17:51:34.483
+Z slice # 2 done:  12/13/26 17:51:34.571
+Z slice # 3 done:  12/13/26 17:51:34.697
+Z slice # 4 done:  12/13/26 17:51:34.798
+Z slice # 5 done:  12/13/26 17:51:34.810
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.927378 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000015.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.303, 0.683]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:37.208"
+Z slice # 1 done:  12/13/26 17:51:37.236
+Z slice # 2 done:  12/13/26 17:51:37.322
+Z slice # 3 done:  12/13/26 17:51:37.450
+Z slice # 4 done:  12/13/26 17:51:37.552
+Z slice # 5 done:  12/13/26 17:51:37.564
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.993601 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000016.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.313, 0.674]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:39.942"
+Z slice # 1 done:  12/13/26 17:51:39.970
+Z slice # 2 done:  12/13/26 17:51:40.062
+Z slice # 3 done:  12/13/26 17:51:40.200
+Z slice # 4 done:  12/13/26 17:51:40.302
+Z slice # 5 done:  12/13/26 17:51:40.314
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.92538 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000017.c001_c001.fit.nii.gz"
+Read 2088 items
+Warning message:
+In process.ISC.opts(lop, verb = lop$verb) : NAs introduced by coercion
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+***** Summary information of data structure *****
+21 subjects in set1 : sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547
+21 subjects in set2 : sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+22 subjects in total: sub-tb2994 sub-tb3132 sub-tb3240 sub-tb3279 sub-tb3512 sub-tb3592 sub-tb3602 sub-tb3626 sub-tb3646 sub-tb3744 sub-tb3757 sub-tb3784 sub-tb3810 sub-tb3846 sub-tb3858 sub-tb3920 sub-tb3929 sub-tb3964 sub-tb3977 sub-tb4450 sub-tb4547 sub-tb4572
+231 response values
+2 levels for factor Group1 : high low
+2 levels for factor Group2 : high low
+3 levels for factor GroupPair : high__high high__low low__low
+1 levels for factor cond : All__All
+1 levels for factor cond1 : All
+1 levels for factor cond2 : All
+
+Contingency tables of subject distributions among the categorical variables:
+
+***** End of data structure information *****
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Reading input files now...
+
+Reading input files for effect estimates: Done!
+
+
+Range of input data: [-0.072, 0.416]
+
+If the program hangs for an extended period (e.g., more than 5
+minutes), terminate the process as it likely indicates an issue with
+the model specification or other factors.
+
+Loading required package: lme4
+Loading required package: Matrix
+[1] "Great, test run passed at voxel (2, 3, 3)!"
+[1] "Start to compute 5 slices along Z axis. You can monitor the progress"
+[1] "and estimate the total run time as shown below."
+[1] "12/13/26 17:51:42.677"
+Z slice # 1 done:  12/13/26 17:51:42.705
+Z slice # 2 done:  12/13/26 17:51:42.791
+Z slice # 3 done:  12/13/26 17:51:42.916
+Z slice # 4 done:  12/13/26 17:51:43.015
+Z slice # 5 done:  12/13/26 17:51:43.025
+*+ WARNING: Smallest FDR q [1 HHminusLL t] = 0.97231 ==> few true single voxel detections
+[1] "Congratulations! You've got an output sel000018.c001_c001.fit.nii.gz"
+
+$ 3dinfo -label windows.sel000001.nii.gz
+ISC_high|N_high|ISC_low|N_low|ISC_high-low|ValidTR|Valid_high|Valid_low|PairComplete_high|PairComplete_low|Valid_high-low
+
+$ 3dmaskdump -mask mask.nii.gz 'windows.sel000001.nii.gz[ISC_high,ISC_low]' window_models.isc/sel000001.c001_c001.fit.nii.gz | awk '$1==2 && $2==2 && $3==2'
+++ 3dmaskdump: AFNI version=AFNI_26.3.16 (Dec 12 2026) [64-bit]
+++ 33 voxels in the mask
+2 2 2 0.240839 0.186133 0.061043 0.743939

@@ -23,6 +23,9 @@ Statistics
    mema
    fdr
    nonparametric
+   isc
+   rsa
+   mvpa
    
 |
 
